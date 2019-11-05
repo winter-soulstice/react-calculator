@@ -3,7 +3,7 @@ import React from 'react';
 import {
   BackButton,
   ClearButton,
-  DotButton,
+  DecimalButton,
   EqualButton,
   FunctionButton,
   NegativeButton,
@@ -42,7 +42,7 @@ const Calculator = () => (
         <NumberButton value={0} />
 
       </div>
-      <DotButton value="." />
+      <DecimalButton value="." />
       <EqualButton value="=" />
 
     </div>

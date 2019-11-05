@@ -7,6 +7,7 @@ const NumberProvider = (props) => {
   const [number, setNumber] = useState('');
   const [storedNum, setStoredNum] = useState('');
   const [functionType, setFunctionType] = useState('');
+  const [calc, setCalc] = useState(false);
 
   const { children } = props;
 
@@ -18,10 +19,12 @@ const NumberProvider = (props) => {
    * in NumberButton.js.
    */
   const handleSetDisplayValue = (num) => {
-    // When the input is not multiply
-    if (!number.includes('.') || num !== '.') {
-      // Display multiple numbers/string next to each other
-      setNumber(`${(number + num).replace(/^0+/, '')}`);
+    if (calc === false) {
+      // When the input is not multiply
+      if (!number.includes('.') || num !== '.') {
+        // Display multiple numbers/string next to each other
+        setNumber(`${(number + num).replace(/^0+/, '')}`);
+      }
     }
   };
 
@@ -31,6 +34,21 @@ const NumberProvider = (props) => {
   const handleSetStoreValue = () => {
     setStoredNum(number);
     setNumber('');
+  };
+
+  /* Function to handle decimal button
+   */
+  const handleDecimalButton = (value) => {
+    if (calc === false) {
+      if (number === '0' || number === '') {
+        return setNumber('.0');
+      } if (number === storedNum) {
+        const newVal = String(Number(number) * 0.1);
+        return setNumber(newVal);
+      }
+      return handleSetDisplayValue(value);
+    }
+    return value;
   };
 
   /* Function to delete your previously entered characters.
@@ -61,9 +79,10 @@ const NumberProvider = (props) => {
    * Function get passed into clear button.
    */
   const handleClearValue = () => {
+    setCalc(false);
+    setFunctionType('');
     setNumber('');
     setStoredNum('');
-    setFunctionType('');
   };
 
   /* Function that toggles the negative button. Makes either the
@@ -89,33 +108,41 @@ const NumberProvider = (props) => {
     }
   };
 
+  const calcClear = () => {
+    setFunctionType('');
+    setNumber('');
+  };
+
   const doMath = () => {
     // When both the numbers are set
     if (number && storedNum) {
       // Switch statement involving the four cases
       // In each case calculate and store the number
+      const store = storedNum;
+      const num = number;
+      if (calc === false) {
+        setCalc(true);
+      }
       switch (functionType) {
         case '+':
-          setStoredNum(`${Math.round(`${(parseFloat(storedNum) + parseFloat(number)) * 100}`) / 100}`);
-          setFunctionType('');
+          calcClear();
+          setStoredNum(`${Math.round(`${(parseFloat(store) + parseFloat(num)) * 100}`) / 100}`);
           break;
         case '-':
-          setStoredNum(`${Math.round(`${(parseFloat(storedNum) - parseFloat(number)) * 100}`) / 100}`);
-          setFunctionType('');
+          calcClear();
+          setStoredNum(`${Math.round(`${(parseFloat(store) - parseFloat(num)) * 100}`) / 100}`);
           break;
         case '*':
-          setStoredNum(`${Math.round(`${(parseFloat(storedNum) * parseFloat(number)) * 100}`) / 100}`);
-          setFunctionType('');
+          calcClear();
+          setStoredNum(`${Math.round(`${(parseFloat(store) * parseFloat(num)) * 100}`) / 100}`);
           break;
         case '/':
-          setStoredNum(`${Math.round(`${(parseFloat(storedNum) / parseFloat(number)) * 100}`) / 100}`);
-          setFunctionType('');
+          calcClear();
+          setStoredNum(`${Math.round(`${(parseFloat(store) / parseFloat(num)) * 100}`) / 100}`);
           break;
         default:
           break;
       }
-      // Clears the input number
-      setNumber('');
     }
   };
 
@@ -123,16 +150,19 @@ const NumberProvider = (props) => {
   return (
     <NumberContext.Provider
       value={{
+        calc,
         doMath,
         functionType,
         handleBackButton,
         handleClearValue,
+        handleDecimalButton,
         handleSetCalcFunction,
         handleSetDisplayValue,
         handleSetStoreValue,
         handleToggleNegative,
         number,
         storedNum,
+        setCalc,
         setNumber,
       }}
     >

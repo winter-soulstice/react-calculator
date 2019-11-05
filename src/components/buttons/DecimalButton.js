@@ -3,22 +3,22 @@ import PropTypes from 'prop-types';
 
 import { NumberContext } from '../NumberProvider';
 
-const DotButton = (props) => {
+const DecimalButton = (props) => {
   const { value } = props;
-  const { handleSetDisplayValue } = useContext(NumberContext);
+  const { handleDecimalButton } = useContext(NumberContext);
 
   return (
     <button
       type="button"
-      onClick={() => handleSetDisplayValue(value)}
+      onClick={() => handleDecimalButton(value)}
     >
       {value}
     </button>
   );
 };
 
-DotButton.propTypes = {
+DecimalButton.propTypes = {
   value: PropTypes.string.isRequired,
 };
 
-export { DotButton as default };
+export { DecimalButton as default };

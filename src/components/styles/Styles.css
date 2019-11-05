@@ -13,15 +13,15 @@
   width: 100%;
   height: 4rem;
   border-radius: 1.25rem;
-  border: 0.25rem solid #060f0e;
+  border: 0.25rem solid #343a40;
   font-size: 2rem;
   color: #ffc107;
-  font-family: 'Arial', serif;
-  background: #474747;
+  font-family: 'Arial';
+  background: #6c757d;
 }
 
-.calculator button:focus {
-  outline: none;
+.calculator button:hover {
+  border-radius: 1rem;
 }
 
 .display {
@@ -51,8 +51,8 @@
   width: 28.125rem;
 }
 
-.number-pad .button-div:focus {
-  outline: none;
+.number-pad .button-div:hover {
+  border-radius: 1rem;
 }
 
 .zero-button {

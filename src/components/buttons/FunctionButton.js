@@ -5,12 +5,16 @@ import { NumberContext } from '../NumberProvider';
 
 const FunctionButton = (props) => {
   const { value } = props;
-  const { handleSetCalcFunction } = useContext(NumberContext);
+  const { handleSetCalcFunction, setCalc } = useContext(NumberContext);
+  const handleClick = (val) => {
+    handleSetCalcFunction(val);
+    setCalc(false);
+  };
 
   return (
     <button
       type="button"
-      onClick={() => handleSetCalcFunction(value)}
+      onClick={() => handleClick(value)}
     >
       {value}
     </button>
