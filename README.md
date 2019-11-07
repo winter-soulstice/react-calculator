@@ -1,5 +1,10 @@
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+This app was inspired by Theran Brigowatz.
+Here is the link that I used as a tutorial to build this app. 
+https://medium.com/free-code-camp/building-a-calculator-with-react-hooks-and-react-context-api-debcabbc5f54
+
+
 ## Available Scripts
 
 In the project directory, you can run:
