@@ -44,7 +44,6 @@ const Calculator = () => (
       </div>
       <DecimalButton value="." />
       <EqualButton value="=" />
-
     </div>
   </div>
 );
